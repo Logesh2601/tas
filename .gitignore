@@ -12,6 +12,7 @@ backend/tasks.db
 # Build output
 frontend/dist/
 frontend/.vite/
+backend/public/
 
 # Logs
 *.log

@@ -1,13 +1,8 @@
 import axios from 'axios';
 
-// In production (Render), VITE_API_URL is set to the backend service URL.
-// In development, Vite proxy forwards /api to localhost:3001.
-const baseURL = import.meta.env.VITE_API_URL
-  ? `${import.meta.env.VITE_API_URL}/api`
-  : '/api';
-
+// Always use relative /api — works in both dev (Vite proxy) and production (same-origin)
 const api = axios.create({
-  baseURL
+  baseURL: '/api'
 });
 
 // Request interceptor: attach token from localStorage
@@ -27,7 +22,6 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      // Token expired or invalid — clear storage
       localStorage.removeItem('token');
       localStorage.removeItem('user');
     }

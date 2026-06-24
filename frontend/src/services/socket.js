@@ -1,8 +1,7 @@
 import { io } from 'socket.io-client';
 
-// In production, connect to the Render backend URL.
-// In development, connect to localhost:3001.
-const SOCKET_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+// Connect to the same origin — works in both dev and production
+const SOCKET_URL = window.location.origin;
 
 const socket = io(SOCKET_URL, {
   autoConnect: true,
