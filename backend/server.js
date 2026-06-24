@@ -9,9 +9,11 @@ const { initDb } = require('./db');
 const app = express();
 const server = http.createServer(app);
 
+const ALLOWED_ORIGIN = process.env.FRONTEND_URL || 'http://localhost:5173';
+
 const io = new Server(server, {
   cors: {
-    origin: 'http://localhost:5173',
+    origin: ALLOWED_ORIGIN,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
     credentials: true
   }
@@ -22,7 +24,7 @@ app.set('io', io);
 
 // Middleware
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: ALLOWED_ORIGIN,
   credentials: true
 }));
 app.use(express.json());

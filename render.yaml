@@ -1,0 +1,30 @@
+services:
+  # ── Backend (Web Service) ─────────────────────────────────────────
+  - type: web
+    name: task-manager-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true          # Render auto-generates a secure random value
+      - key: FRONTEND_URL
+        value: https://task-manager-frontend.onrender.com   # update after frontend deploys
+
+  # ── Frontend (Static Site) ────────────────────────────────────────
+  - type: web
+    name: task-manager-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://task-manager-backend.onrender.com    # update after backend deploys
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html     # needed for React Router to work

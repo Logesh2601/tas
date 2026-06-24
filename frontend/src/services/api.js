@@ -1,7 +1,13 @@
 import axios from 'axios';
 
+// In production (Render), VITE_API_URL is set to the backend service URL.
+// In development, Vite proxy forwards /api to localhost:3001.
+const baseURL = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/api`
+  : '/api';
+
 const api = axios.create({
-  baseURL: '/api'
+  baseURL
 });
 
 // Request interceptor: attach token from localStorage
